@@ -114,11 +114,6 @@ It makes no RH progress claim.
 Only this isolated artifact is authorized for public release; other research
 repositories and their histories are not included.
 
-
-## Roadmap: generic exact witness verification (2026-11-30)
-
-Status: BACKLOG / NOT_RUN. Evaluate reuse of the existing bounded inference kernel and exact arithmetic for independently supplied finite algebraic counterexamples. Inventory the existing rules and bounds before proposing extensions; require exact statement binding, recomputed witness arithmetic, rejection of unsupported domains, malformed certificates and altered goals, and independent replay with pinned public toolchain. Keep the existing K4/K5 evidence, release boundary, license and historical compiler pin unchanged. Any new public artifact requires separate release authorization; this entry does not authorize publication of other research. Local CLI: implement, run, test, debug, verify and commit eligible work in dependency order within existing authorization; record exact blockers and continue other eligible tasks. No new proof or kernel soundness claim.
-
 ## Community
 
 - **Discussions:** <https://github.com/star-ga/mind/discussions> — questions,
