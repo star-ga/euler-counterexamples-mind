@@ -6,6 +6,8 @@ Status: Proposed; implementation and validation pending. Evaluate reuse of the e
 
 Pointer: new work of this section can need integers wider than 12 base-1000 limbs. That work uses the wide integers of the compiler standard library. See the compiler roadmap, section "Phase 11.6 — Exact-Arithmetic Tier (`std/bignum.mind` + a second π path)". It builds no limb library of its own. The existing kernels keep their limb format, and the K4 and K5 certificates, hashes and evidence do not change.
 
+Search directions and duplicate candidates (2026-12-14, deferred, from the intake "Exploration contraction mitigation and governed hypothesis search"): this package checks witnesses that are supplied to it, and it holds no candidate search today. A later search work item needs a canonical form for each candidate, so that two spellings of one candidate count once. It also needs a recorded bound for each restart, the kept negative results and an independent check of each witness. A finite search, an explicit counterexample and a general proof of nonexistence are three different results. Exact arithmetic, the scope and the release gates do not change.
+
 ## Limb kernels as a number-table control (2026-12-01)
 
 Status: Proposed; implementation and validation pending.
@@ -25,12 +27,3 @@ Based on recent research. This entry adds a replay profile. It waits for one ent
 Owned work: a new profile builds each suite with a released compiler. It runs each build in a fixed matrix. The first axis is the fill byte of fresh and reused memory, 0x00 and 0xA5. The second axis is the build path and level: the interpreter, the MLIR path and each native level. Each run gives the same exit status and the same SHA-256 of its standard output. A missing substrate is an error and never a skip. The build record keeps the compiler digest, the level and the fill byte. It also keeps the SHA-256 of each executable and of each output. Two clean builds of the same source give equal executable bytes. The profile records its own compiler digest. It never replaces the pin of the older results.
 
 Acceptance: the two fills and each level give one SHA-256 for each suite. A planted read of one byte of unset workspace, in a scratch copy of a kernel, gives two different hashes. That change turns the gate red. A missing substrate makes the run fail. The Make targets of the historical pin run unchanged. The output hash is the same on CPU, GPU, TPU and NPU wherever a run record exists. This package holds run records for CPU only. GPU, TPU and NPU have no path here and stay unverified.
-
-
-## Exploration contraction mitigation and governed hypothesis search (2026-12-14)
-
-Status: P1 research/review candidate; NOT_RUN. Based on recent research; verify exact claims and artifact rights before reproduction.
-
-Owned work: Review existing exact counterexample/proof research for independent candidate families, mathematically distinct search directions, canonical duplicate checks, bounded restarts, retained negative results and independently checked witnesses. Separate finite search, explicit counterexamples and general nonexistence/proof claims; preserve exact arithmetic, scope and existing release gates.
-
-Acceptance: fold into existing owners where applicable; freeze rights-cleared fixtures, budgets, independent oracles and stop rules; retain failed directions, negative results, uncertainty and full resource costs. Novelty is not proof; no benchmark leakage, judge manipulation or denominator changes. Pure MIND for eligible new owned implementation/tests; name prerequisites. Roadmap only: no implementation, training, spend, deployment, proof promotion, release or owner-freeze changes authorized.
